@@ -1,0 +1,36 @@
+# 🌌 Cosmic Dynamo: Decoupled Time & Mirror Dimensions Theory
+
+An independent cosmological and structural model exploring the universe below the Planck scale using a mechanical-network framework.
+
+## ✍️ Author & Intellectual Property
+* **Author:** Mohamed Talal Kadri (محمد طلال قادري)
+* **Date of Formulation/Publication:** July 10, 2026
+* **Status:** Theoretical / Concept Simulation
+
+## 🧠 Theory Overview
+Unlike conventional models that treat spacetime as a smooth, continuous fabric pushed by an elusive "Dark Energy", this model proposes a **Self-Sustaining Mechanical Universe**:
+
+1. **Sub-Planckian Railway Network:** Space at its most fundamental level is a hyper-dense, invisible network of tracks and nodes ("screws") that force particles to obey deterministic laws.
+2. **Mirror Boundary Dual-Geometry (The Door 🚪):** Micro-junctions scattered everywhere act as transition interfaces with hidden dimensions holding completely inverted physical traits. The contact between these opposite properties generates an eternal, self-sustaining kinetic energy through generative friction.
+3. **Time Dimension Decoupling:** At the cosmic boundaries, the 4th dimension (Time) uncouples from the 3 space dimensions, merging into the hidden mirror framework. This creates a geometric "suction effect" that pulls local space, explaining the accelerated expansion of the universe.
+
+## 🚀 Simulation Features
+This Python script visualizes the micro-junctions using a dimensional **Torus mesh**, simulating:
+* **Deterministic Particle Transit:** Emulating the "toy train on a track" concept.
+* **Frictional Energy Generation:** Dynamic color shifts representing energy creation through contact with inverted properties.
+* **Edge Decoupling Acceleration:** Visual expansion and velocity changes as particles approach cosmic boundary thresholds.
+
+## 🛠️ Requirements & Installation
+To run the simulation locally, make sure you have `numpy` and `matplotlib` installed:
+
+```bash
+pip install numpy matplotlib
+```
+
+Run the script:
+```bash
+python cosmic_network.py
+```
+
+## 📜 License
+This model is published under the MIT License - formulated by Mohamed Talal Kadri. Feel free to fork, expand, and mathematically formalize it!
