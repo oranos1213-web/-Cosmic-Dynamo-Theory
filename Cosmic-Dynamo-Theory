@@ -1,0 +1,89 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from mpl_toolkits.mplot3d import Axes3D
+
+# =============================================================================
+# Theory Name: Cosmic Dynamo & Mirror Dimensions
+# Author: Mohamed Talal Kadri (محمد طلال قادري)
+# Date: July 10, 2026
+# Description: 3D Torus simulation representing sub-Planckian junctions
+# =============================================================================
+
+# 1. إعداد الشاشات والأبعاد الكونية
+fig = plt.figure(figsize=(12, 8), facecolor='black')
+ax = fig.add_subplot(111, projection='3d')
+ax.set_facecolor('black')
+
+# ضبط حدود الرؤية الكونية
+ax.set_xlim([-3, 3])
+ax.set_ylim([-3, 3])
+ax.set_zlim([-2, 2])
+ax.axis('off')  # إخفاء المحاور التقليدية لأن أبعادنا مخفية
+
+# 2. توليد هندسة التوروس (شبكة المفاصل الكونية المتعاكسة)
+R = 2.0  # النصف قطر الكبير (عالمنا المحلي)
+r = 0.6  # النصف قطر الصغير (الباب نحو الأبعاد المخفية)
+
+# زوايا الشبكة تحت طول بلانك
+theta = np.linspace(0, 2 * np.pi, 50)
+phi = np.linspace(0, 2 * np.pi, 50)
+theta, phi = np.meshgrid(theta, phi)
+
+# معادلات التحول الهندسية المتعاكسة لشبكة التوروس
+X = (R + r * np.cos(phi)) * np.cos(theta)
+Y = (R + r * np.cos(phi)) * np.sin(theta)
+Z = r * np.sin(phi)
+
+# رسم الشبكة الأساسية بلون خافت لتمثيل القنوات غير المرئية
+mesh = ax.plot_wireframe(X, Y, Z, color='#112233', alpha=0.4, linewidth=0.5)
+
+# 3. إعداد الجسيمات (القطارات التي تسير على السكك الحتمية)
+num_particles = 40
+scat = ax.scatter([], [], [], c=[], s=30, cmap='plasma', edgecolor='none')
+
+# توليد مسارات عشوائية للجسيمات داخل السكك التحت-بلانكية
+particle_theta = np.random.uniform(0, 2 * np.pi, num_particles)
+particle_phi = np.random.uniform(0, 2 * np.pi, num_particles)
+# سرعات مختلفة تحاكي توليد الطاقة الذاتية
+speeds_theta = np.random.uniform(0.02, 0.05, num_particles)
+speeds_phi = np.random.uniform(0.05, 0.1, num_particles)
+
+# 4. دالة التحديث الحركي (تحاكي الاحتكاك المتعاكس وهروب الزمن)
+def update(frame):
+    global particle_theta, particle_phi
+    
+    # تحديث مواقع الجسيمات بناءً على السكك
+    particle_theta += speeds_theta
+    particle_phi += speeds_phi
+    
+    # حساب الإحداثيات الديناميكية الجديدة
+    px = (R + r * np.cos(particle_phi)) * np.cos(particle_theta)
+    py = (R + r * np.cos(particle_phi)) * np.sin(particle_theta)
+    pz = r * np.sin(particle_phi)
+    
+    # محاكاة "هروب البعد الزمني عند الحافة الكونية"
+    edge_effect = np.sqrt(px**2 + py**2)
+    sizes = 15 + 45 * (edge_effect / (R + r))**3  # تمدد الطاقة عند الأطراف
+    
+    # تحديث الرسم البياني ثلاثي الأبعاد
+    scat._offsets3d = (px, py, pz)
+    scat.set_sizes(sizes)
+    
+    # محاكاة الاحتكاك التوليدي المتعاكس (تغير الألوان ديناميكياً)
+    dynamic_colors = plt.cm.cool(np.abs(np.sin(frame * 0.05 + particle_theta)))
+    scat.set_color(dynamic_colors)
+    
+    # دوران الكاميرا الكونية لإظهار الأبعاد المخفية من زوايا مختلفة
+    ax.view_init(elev=30 + 10 * np.sin(frame * 0.01), azim=frame * 0.5)
+    
+    return scat,
+
+# 5. تشغيل المحرك التوليدي الكوني
+ani = FuncAnimation(fig, update, frames=360, interval=30, blit=False)
+
+# إضافة توثيق الملكية الفكرية والتاريخ كعنوان رسمي داخل النافذة
+plt.title("Cosmic Dynamo: Decoupled Time & Mirror Dimensions\nTheory by: Mohamed Talal Kadri | July 10, 2026", 
+          color='white', fontsize=11, fontweight='bold', pad=20)
+
+plt.show()
